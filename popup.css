@@ -1,0 +1,26 @@
+:root { --primary:#7C61D4; --peach:#EAAE87; --soft:#F6F2FD; --surface:#FFF; --text:#2F281D; --track:#8A8276; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --soft:#2E2633; --surface:#1C1712; --text:#FBF4EC; --track:#8A8276; --primary:#A794EC; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { width: 288px; margin: 0; padding: 16px; background: var(--surface); color: var(--text); font: 500 14px/1.6 "Muse Vibrant Serif", "Noto Serif TC", serif; }
+.row { display: flex; align-items: center; justify-content: space-between; }
+.head { min-height: 44px; cursor: pointer; }
+.title { font-size: 18px; font-weight: 800; }
+[role=switch] { appearance: none; width: 44px; height: 24px; margin: 0; border-radius: 12px; background: var(--track); position: relative; cursor: pointer; transition: background .15s; }
+[role=switch]::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+[role=switch]:checked { background: #7C61D4; }
+[role=switch]:checked::after { transform: translateX(20px); }
+fieldset { border: 0; margin: 0; padding: 0; transition: opacity .15s; }
+fieldset:disabled { opacity: .45; }
+.sample { margin: 8px 0 16px; padding: 12px; min-height: 84px; background: var(--soft); border-radius: 8px; }
+.field { display: block; margin-bottom: 12px; }
+input[type=range] { width: 100%; height: 24px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+output { font-variant-numeric: tabular-nums; }
+#reset, #background, #advanced { width: 100%; min-height: 44px; border: 1px solid var(--track); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+button:hover:enabled { background: var(--soft); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+#advanced { margin-bottom: 8px; }
+#background { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px; background: #7C61D4; border-color: #7C61D4; color: #fff; }
+#background:hover:enabled { background: #6546C4; }
+#bgThumb { width: 40px; height: 26px; border-radius: 4px; background: center / cover; }
+#bgThumb:empty:not([style]) { display: none; }

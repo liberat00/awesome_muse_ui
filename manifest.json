@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Muse Vibrant 襯線主題",
+  "version": "2.0.1",
+  "description": "為 muse.ai 換上 Vibrant 配色、繁體中文襯線字體與自訂背景；可換字體、氣泡與欄位樣式、頭像框，並匯入 CSS。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Muse Vibrant 設定"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://muse.ai/*"
+      ],
+      "css": [
+        "fonts.css",
+        "theme.css"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://muse.ai/*",
+        "https://unsplash.com/*",
+        "https://www.pexels.com/*"
+      ],
+      "js": [
+        "picker.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://muse.ai/*"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "https://muse.ai/*",
+    "https://images.unsplash.com/*",
+    "https://images.pexels.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.fbsbx.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.meta.ai/*",
+    "https://*.metaaiusercontent.com/*",
+    "https://*.ecto1usercontent.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "options_ui": {
+    "page": "background.html",
+    "open_in_tab": true
+  }
+}

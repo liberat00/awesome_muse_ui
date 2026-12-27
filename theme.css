@@ -1,0 +1,293 @@
+/* Muse Vibrant — 設計代幣取自 awesome-design-skills / vibrant (MIT)
+   primary #7C61D4 · secondary #EAAE87 · text #2F281D · surface #FFFFFF
+   放進 @layer：!important 的優先序會高於 Muse 的 Tailwind 圖層。 */
+@layer muse-vibrant {
+  html[data-muse-vibrant] {
+    --mv-primary: #7C61D4;
+    --mv-peach: #EAAE87;
+    --mv-peach-soft: #FCEEE4;
+    --mv-in-bubble: #E5DCF9;
+    --mv-ring: #7C61D4;
+    --mv-line: #2F281D1F;
+
+    /* 字體：自訂字體（--mv-custom-family）優先，否則思源宋體；程式碼用 Fira Code */
+    --mv-serif: var(--mv-custom-family, "Muse Vibrant Serif"), "Muse Vibrant Serif", "Noto Serif TC", "Source Han Serif TC", "Songti TC", Georgia, serif;
+    --mv-mono: "Muse Vibrant Mono", "Fira Code", Consolas, "Muse Vibrant Serif", monospace;
+    --font-optimistic: var(--mv-serif) !important;
+    --font-optimistic-text: var(--mv-serif) !important;
+    --font-sans: var(--mv-serif) !important;
+    --default-font-family: var(--mv-serif) !important;
+    --font-optimistic-mono: var(--mv-mono) !important;
+    --font-mono: var(--mv-mono) !important;
+    --font-weight-normal: 450 !important;
+
+    /* 表面 */
+    --bg-primary: #FFFFFF !important;
+    --bg-secondary: #FFFBF8 !important;
+    --wash: #FFFBF8 !important;
+    --chat-background: #FFFFFF !important;
+    --fill-primary: #FFFFFF !important;
+    --fill-secondary: #F6F2FD !important;
+    --fill-tertiary: #E5DCF9 !important;
+    --fill-task-banner: #F6F2FD !important;
+    --fill-secondary-elevated-sidebar: #F6F2FD !important;
+    --fill-divider: #2F281D1F !important;
+    --fill-code-block: #F6F2FD !important;
+
+    /* 文字與圖示 */
+    --text-primary: #2F281D !important;
+    --text-secondary: #2F281DC2 !important;
+    --text-tertiary: #2F281DB0 !important;
+    --icon-primary: #2F281D !important;
+    --icon-secondary: #2F281DC2 !important;
+    --text-primary-link: #6546C4 !important;
+    --icon-primary-link: #6546C4 !important;
+    --text-on-accent: #FFFFFF !important;
+
+    /* 重點色 */
+    --accent: #7C61D4 !important;
+    --accent-dark: #A794EC !important;
+    --fill-blue: #7C61D4 !important;
+    --fill-outline: #7C61D4 !important;
+    --fill-tone-light-blue: #F0EBFC !important;
+    --hatch-accent: #6546C4 !important;
+    --hatch-accent-hover: #5337AD !important;
+    --hatch-accent-muted: #6546C4 !important;
+    --hatch-accent-bg: #7C61D41F !important;
+    --hatch-accent-bg-solid: #7C61D4 !important;
+    --hatch-accent-border: #7C61D440 !important;
+    --hatch-accent-btn-bg: #7C61D426 !important;
+    --hatch-accent-btn-bg-hover: #7C61D440 !important;
+    --hatch-accent-btn-border: #7C61D459 !important;
+    --hatch-accent-caret: #7C61D4 !important;
+    --hatch-accent-gradient-start: #EAAE87 !important;
+    --hatch-accent-gradient-end: #7C61D4 !important;
+    --hatch-primary-action-background: #7C61D4 !important;
+    --hatch-primary-action-foreground: #FFFFFF !important;
+    --code-inline: #6546C4 !important;
+
+    /* 對話泡泡 */
+    --chat-user-bubble: #7C61D4 !important;
+    --chat-user-text: #FFFFFF !important;
+    --hatch-agent-bubble-bg: #F6F2FD !important;
+    --chat-agent-bubble: #F6F2FD !important;
+    --chat-agent-text: #2F281D !important;
+  }
+
+  html[data-muse-vibrant].dark {
+    --mv-peach-soft: #46342A;
+    --mv-in-bubble: #453A4D;
+    --mv-ring: #EAAE87;
+    --mv-line: #FFF3E826;
+    --bg-primary: #1C1712 !important;
+    --bg-secondary: #1C1712 !important;
+    --wash: #241E17 !important;
+    --chat-background: #1C1712 !important;
+    --fill-primary: #2A231B !important;
+    --fill-secondary: #2E2633 !important;
+    --fill-tertiary: #453A4D !important;
+    --fill-task-banner: #2E2633 !important;
+    --fill-secondary-elevated-sidebar: #2E2633 !important;
+    --fill-divider: #FFF3E826 !important;
+    --fill-code-block: #2A231B !important;
+    --fill-blur-thick: #332A21E0 !important;
+    --text-primary: #FBF4EC !important;
+    --text-secondary: #FBF4ECC2 !important;
+    --text-tertiary: #FBF4EC99 !important;
+    --icon-primary: #FBF4EC !important;
+    --icon-secondary: #FBF4ECC2 !important;
+    --text-primary-link: #C3B4F7 !important;
+    --icon-primary-link: #C3B4F7 !important;
+    --fill-tone-light-blue: #7C61D440 !important;
+    --hatch-accent: #C3B4F7 !important;
+    --hatch-accent-hover: #D8CEFA !important;
+    --hatch-accent-muted: #C3B4F7 !important;
+    --code-inline: #D8CEFA !important;
+    --hatch-agent-bubble-bg: #2E2633 !important;
+    --chat-agent-bubble: #2E2633 !important;
+    --chat-agent-text: #FBF4EC !important;
+  }
+
+  /* Muse 會在內層元素以行內樣式重設聊天配色，因此直接指定泡泡顏色 */
+  html[data-muse-vibrant] .hatch-chat-groupable-bubble { font-weight: 450 !important; }
+  html[data-muse-vibrant] .bg-chat-user-bubble {
+    --chat-user-text: #FFFFFF !important;
+    background-color: var(--mv-primary) !important;
+    color: #FFFFFF !important;
+  }
+  /* 泡泡內的按鈕比泡泡深一階，才分得出來 */
+  html[data-muse-vibrant] .hatch-chat-groupable-bubble:not(.bg-chat-user-bubble) {
+    --fill-secondary: var(--mv-in-bubble) !important;
+    --color-fill-secondary: var(--mv-in-bubble) !important;
+  }
+
+  /* 內文：字級與行距可在插件面板調整 */
+  html[data-muse-vibrant] .hatch-chat-groupable-bubble,
+  html[data-muse-vibrant] .hatch-chat-groupable-bubble .prose {
+    font-size: var(--mv-size, 16px) !important;
+    line-height: var(--mv-leading, 1.75) !important;
+    text-wrap: pretty;
+  }
+  html[data-muse-vibrant] .bg-chat-user-bubble .prose,
+  html[data-muse-vibrant] .bg-chat-user-bubble .prose :is(p, li, strong, em, a, h1, h2, h3, h4) {
+    color: var(--chat-user-text) !important;
+  }
+  html[data-muse-vibrant] .bg-chat-user-bubble a { text-decoration: underline !important; }
+  html[data-muse-vibrant] .prose :is(h1, h2, h3, h4) {
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+  }
+  html[data-muse-vibrant] .prose blockquote {
+    border-inline-start: 3px solid var(--mv-peach) !important;
+    font-style: normal !important;
+  }
+  html[data-muse-vibrant] .prose th { background: var(--mv-peach-soft) !important; }
+
+  /* 蜜桃色只標示「目前位置」 */
+  html[data-muse-vibrant] [data-testid="hatch-thread-row"][aria-current="page"],
+  html[data-muse-vibrant] .dock-system-icon[data-active="true"] {
+    background-color: var(--mv-peach-soft) !important;
+  }
+  html[data-muse-vibrant] [data-testid="hatch-thread-row"][aria-current="page"] :is(h3, h3 *) {
+    font-weight: 700 !important;
+  }
+  html[data-muse-vibrant] [data-testid="hatch-thread-row"]:not([aria-current="page"]):hover {
+    background-color: var(--fill-secondary) !important;
+  }
+
+  /* 輸入區 */
+  html[data-muse-vibrant] [data-hatch-composer-chrome="true"] {
+    border-color: var(--mv-line) !important;
+    box-shadow: 0 8px 24px #2F281D14 !important;
+    transition: border-color .15s, box-shadow .15s !important;
+  }
+  html[data-muse-vibrant] [data-hatch-composer-chrome="true"]:focus-within {
+    border-color: var(--mv-ring) !important;
+    box-shadow: 0 0 0 1px var(--mv-ring), 0 8px 24px #2F281D14 !important;
+  }
+
+  html[data-muse-vibrant] ::selection { background: #EAAE87 !important; color: #2F281D !important; }
+  html[data-muse-vibrant] :is(button, a, [role="button"]):not([data-hatch-composer-chrome]):focus-visible {
+    outline: 2px solid var(--mv-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-muse-vibrant] [data-hatch-composer-chrome="true"] { transition: none !important; }
+  }
+
+  /* ── 自訂背景 ── 圖片畫在 <html>::before，不更動 Muse 的 DOM */
+  html[data-muse-vibrant][data-mv-bg] { --mv-surface: #FFFFFF; background: var(--mv-surface) !important; }
+  html[data-muse-vibrant][data-mv-bg].dark { --mv-surface: #1C1712; }
+  html[data-muse-vibrant][data-mv-bg]::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: calc(var(--mv-bg-blur, 0px) * -2) !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background: var(--mv-bg) center / cover no-repeat !important;
+    filter: blur(var(--mv-bg-blur, 0px)) !important;
+  }
+  /* 遮罩放在 body，確保圖片再花也讀得清楚 */
+  html[data-muse-vibrant][data-mv-bg] body {
+    background: color-mix(in srgb, var(--mv-surface) var(--mv-bg-veil, 60%), transparent) !important;
+  }
+  html[data-muse-vibrant][data-mv-bg] :is(
+    [data-slot="sidebar-wrapper"] .md\:bg-bg-primary,
+    [style*="background-color: var(--color-bg-primary)"],
+    [style*="background-color:var(--color-bg-primary)"],
+    [data-hatch-full-page-shell],
+    [data-hatch-route-key],
+    .pointer-events-none.absolute.bottom-0[style*="--hatch-panel-bg"]
+  ) { background-color: transparent !important; }
+  html[data-muse-vibrant][data-mv-bg] [data-testid="hatch-chat-nav-fade"] { background: none !important; }
+  html[data-muse-vibrant][data-mv-bg] #hatch-chat-scroll {
+    mask-image: linear-gradient(to bottom, transparent, #000 96px) !important;
+  }
+  html[data-muse-vibrant][data-mv-bg] :is(nav[data-pel-impression^="chat_threads"], [data-hatch-status-panel-card]) {
+    background-color: color-mix(in srgb, var(--mv-surface) 64%, transparent) !important;
+  }
+  /* 直接壓在圖片上的次要文字改用較深的顏色 */
+  html[data-muse-vibrant][data-mv-bg] { --text-secondary: #2F281DE0 !important; --text-tertiary: #2F281DCC !important; }
+  html[data-muse-vibrant][data-mv-bg].dark { --text-secondary: #FBF4ECE0 !important; --text-tertiary: #FBF4ECC2 !important; }
+
+  /* ── 自訂對話氣泡（設定頁「對話氣泡」開啟時） ──
+     選擇器多重 fallback：Muse 改版時至少命中一組。 */
+  html[data-mv-bubble] {
+    --chat-user-bubble: var(--mv-user-bg) !important;
+    --chat-user-text: var(--mv-user-text) !important;
+    --hatch-agent-bubble-bg: var(--mv-agent-bg) !important;
+    --chat-agent-bubble: var(--mv-agent-bg) !important;
+    --chat-agent-text: var(--mv-agent-text) !important;
+  }
+  html[data-mv-bubble] .bg-chat-user-bubble {
+    --chat-user-text: var(--mv-user-text) !important;
+    background-color: color-mix(in srgb, var(--mv-user-bg) var(--mv-bubble-opacity, 100%), transparent) !important;
+    color: var(--mv-user-text) !important;
+    border: 1px solid var(--mv-user-border) !important;
+  }
+  html[data-mv-bubble] .hatch-chat-groupable-bubble:not(.bg-chat-user-bubble) {
+    background-color: color-mix(in srgb, var(--mv-agent-bg) var(--mv-bubble-opacity, 100%), transparent) !important;
+    color: var(--mv-agent-text) !important;
+    border: 1px solid var(--mv-agent-border) !important;
+  }
+  html[data-mv-bubble] .hatch-chat-groupable-bubble {
+    border-radius: var(--mv-bubble-radius, 20px) !important;
+    box-shadow: var(--mv-bubble-shadow, none) !important;
+    max-width: var(--mv-bubble-maxw, 75%) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+  html[data-mv-bubble] .bg-chat-user-bubble .prose,
+  html[data-mv-bubble] .bg-chat-user-bubble .prose :is(p, li, strong, em, a, h1, h2, h3, h4) {
+    color: var(--mv-user-text) !important;
+  }
+
+  /* ── 自訂欄位（設定頁「欄位樣式」開啟時） ── */
+  /* 聊天室欄（側欄） */
+  html[data-mv-panels] :is(nav[data-pel-impression^="chat_threads"], [data-slot="sidebar-wrapper"] > :first-child, aside[data-testid*="sidebar" i]) {
+    background-color: color-mix(in srgb, var(--mv-sidebar-bg) var(--mv-sidebar-opacity, 64%), transparent) !important;
+    backdrop-filter: blur(var(--mv-sidebar-blur, 8px)) !important;
+    font-size: var(--mv-sidebar-font, 14px) !important;
+  }
+  html[data-mv-panels] [data-slot="sidebar-wrapper"] {
+    --sidebar-width: var(--mv-sidebar-width, 16rem) !important;
+  }
+  /* 對話欄（輸入區） */
+  html[data-mv-panels] [data-hatch-composer-chrome="true"] {
+    background-color: color-mix(in srgb, var(--mv-composer-bg) var(--mv-composer-opacity, 90%), transparent) !important;
+    backdrop-filter: blur(var(--mv-composer-blur, 8px)) !important;
+    border-radius: var(--mv-composer-radius, 24px) !important;
+  }
+  /* 狀態欄 */
+  html[data-mv-panels] :is([data-hatch-status-panel-card], [data-testid*="status-panel" i]) {
+    background-color: color-mix(in srgb, var(--mv-status-bg) var(--mv-status-opacity, 64%), transparent) !important;
+    backdrop-filter: blur(var(--mv-status-blur, 8px)) !important;
+    font-size: var(--mv-status-font, 14px) !important;
+  }
+
+  /* ── Muse 頭像框（設定頁「頭像框」開啟時） ── */
+  html[data-mv-avatar] :is([data-hatch-avatar-layer], [data-hatch-avatar-interaction]) img {
+    border: var(--mv-avatar-border-w, 2px) solid var(--mv-avatar-border, #EAAE87) !important;
+    border-radius: var(--mv-avatar-radius, 50%) !important;
+    box-shadow: 0 0 var(--mv-avatar-glow-size, 12px) var(--mv-avatar-glow, #7C61D4) !important;
+    transform: translate(var(--mv-avatar-x, 0), var(--mv-avatar-y, 0)) !important;
+    transition: transform .25s ease, box-shadow .25s ease !important;
+  }
+  html[data-mv-avatar] :is([data-hatch-avatar-layer], [data-hatch-avatar-interaction]):hover img {
+    transform: translate(var(--mv-avatar-x, 0), var(--mv-avatar-y, 0)) scale(var(--mv-avatar-hover, 1.1)) !important;
+    box-shadow: 0 0 calc(var(--mv-avatar-glow-size, 12px) * 2) var(--mv-avatar-glow, #7C61D4) !important;
+  }
+  @keyframes mv-avatar-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+  }
+  html[data-mv-avatar-float] :is([data-hatch-avatar-layer], [data-hatch-avatar-interaction]) img {
+    animation: mv-avatar-float 3.2s ease-in-out infinite !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-mv-avatar] :is([data-hatch-avatar-layer], [data-hatch-avatar-interaction]) img {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

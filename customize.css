@@ -1,0 +1,32 @@
+/* 設定頁新增區塊：字體、氣泡、欄位、頭像、自訂 CSS（沿用 background.css 的變數） */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.toc a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+.toc a:hover { background: var(--soft); }
+h2 { scroll-margin-top: 16px; }
+h3.sub { margin: 20px 0 8px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; max-width: 420px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.switch-row [role=switch] { appearance: none; width: 44px; height: 24px; margin: 0; border-radius: 12px; background: var(--control); position: relative; cursor: pointer; transition: background .15s; flex: none; }
+.switch-row [role=switch]::after { content: ""; position: absolute; inset: 4px auto 4px 4px; width: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch-row [role=switch]:checked { background: #7C61D4; }
+.switch-row [role=switch]:checked::after { transform: translateX(20px); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 32px; margin: 8px 0 4px; }
+.ctl { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 15px; }
+.ctl.wide { display: block; }
+.ctl.wide > span { display: flex; justify-content: space-between; }
+.ctl input[type=color] { width: 56px; height: 36px; padding: 2px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); cursor: pointer; flex: none; }
+.ctl output { font-variant-numeric: tabular-nums; color: var(--muted); }
+#customCss { width: 100%; font-family: "Muse Vibrant Mono", "Fira Code", Consolas, monospace; font-size: 14px; line-height: 1.6; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btnrow button, .sources button.ghost { min-height: 44px; padding: 0 16px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+.btnrow button { border: 0; background: #7C61D4; color: #fff; }
+.btnrow button.ghost, .sources button.ghost { border: 1px solid var(--control); background: none; color: inherit; }
+.btnrow button:hover, .sources button.ghost:hover { background: var(--soft); }
+.btnrow button.danger { color: #B3261E; border-color: #B3261E; }
+#customStatus { min-height: 28px; margin-top: 8px; font-weight: 600; }
+input[type=text] { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface); color: inherit; font: inherit; font-size: 15px; }
+code { font-family: "Muse Vibrant Mono", "Fira Code", Consolas, monospace; font-size: .92em; }
+@media (prefers-reduced-motion: reduce) { .switch-row [role=switch], .switch-row [role=switch]::after { transition: none; } }
+
+#fontStatus { min-height: 24px; margin: 4px 0; font-weight: 600; }
+#fontStatus.error { color: #B3261E; }
+#fontPreview { font-size: 20px; line-height: 1.7; margin: 4px 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }

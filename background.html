@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Muse Vibrant 設定</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="background.css">
+<link rel="stylesheet" href="customize.css">
+</head>
+<body>
+<main>
+  <h1>Muse Vibrant 設定</h1>
+  <nav class="toc"><a href="#bg">背景</a><a href="#font">字體</a><a href="#bubble">對話氣泡</a><a href="#panels">欄位樣式</a><a href="#avatar">頭像框</a><a href="#css">自訂 CSS</a></nav>
+  <h2 id="bg">背景</h2>
+  <div class="top">
+    <section aria-label="預覽" class="preview" id="preview">
+      <div class="image" id="previewImage"></div><div class="veil" id="previewVeil"></div>
+      <p class="me">今天的行程幫我排鬆一點</p>
+      <p class="muse">好，下午留兩小時散步，晚餐訂在七點。</p>
+      <p class="time">下午 3:20</p>
+    </section>
+    <section class="tune" aria-label="背景調整">
+      <label><span><span>遮罩濃度</span><output id="veilOut"></output></span><input type="range" id="veil" min="30" max="90" step="5"></label>
+      <label><span><span>模糊</span><output id="blurOut"></output></span><input type="range" id="blur" min="0" max="24" step="2"></label>
+      <p>遮罩越濃，文字越清楚；圖片很花時可以加一點模糊。</p>
+    </section>
+  </div>
+
+  <h2>我的背景</h2>
+  <ul id="library" class="library"></ul>
+  <p class="note">最多保留 6 張，加入新圖時會移除最舊的一張。</p>
+
+  <h2>加入背景</h2>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="sources">
+    <section id="drop">
+      <h3>從電腦上傳</h3>
+      <p>選擇圖片，或直接拖曳到這裡。支援 JPG、PNG、WebP。</p>
+      <input type="file" id="file" accept="image/*" hidden>
+      <button type="button" id="choose">選擇圖片</button>
+    </section>
+    <section>
+      <h3>用 Muse 生成</h3>
+      <label for="prompt">描述想要的畫面</label>
+      <textarea id="prompt" rows="4">生成一張 16:9 橫式桌布：清晨薄霧中的山丘，柔和的紫色與蜜桃色調，畫面簡潔、留白多，不要出現文字。</textarea>
+      <button type="button" id="generate">帶到 Muse 輸入框</button>
+      <p>送出並等圖片完成後，把滑鼠移到圖片上，按「設為 Muse 背景」。</p>
+    </section>
+    <section>
+      <h3>從圖庫加入</h3>
+      <p>打開圖庫，把滑鼠移到喜歡的照片上，按「設為 Muse 背景」。</p>
+      <div class="links"><a href="https://unsplash.com/wallpapers" target="_blank" rel="noreferrer">Unsplash</a><a href="https://www.pexels.com/search/wallpaper/" target="_blank" rel="noreferrer">Pexels</a></div>
+      <form id="urlForm">
+        <label for="url">或貼上其他網站的圖片網址</label>
+        <input type="url" id="url" placeholder="https://" required pattern="https://.*">
+        <button type="submit">加入網址圖片</button>
+      </form>
+    </section>
+  </div>
+
+  <h2 id="font">字體</h2>
+  <label class="switch-row"><span>使用自訂字體</span><input type="checkbox" role="switch" data-setting="fontCustom"></label>
+  <p class="note" id="fontCurrent">目前：內建思源宋體。</p>
+  <p id="fontStatus" role="status" aria-live="polite"></p>
+  <p id="fontPreview" hidden>字體預覽：棕色兔兔與賓士貓，雪夜木屋裡喝熱可可。AaBbGg 1234567890</p>
+  <div class="sources">
+    <section>
+      <h3>從 GitHub 載入</h3>
+      <p>貼上字體檔的 GitHub 網址（blob 頁面或 raw 網址都可以），或 <code>owner/repo@branch/路徑/font.woff2</code>。下載後存在這台電腦，不會每次連網。支援 woff2、woff、ttf、otf，20 MB 以內（woff2 載入最快）。</p>
+      <form id="fontUrlForm">
+        <label for="fontUrl">字體網址或 repo 路徑</label>
+        <input type="text" id="fontUrl" placeholder="https://github.com/owner/repo/blob/main/font.woff2" required>
+        <button type="submit">下載並套用</button>
+      </form>
+    </section>
+    <section>
+      <h3>從電腦上傳</h3>
+      <p>選擇本機字體檔（woff2、woff、ttf、otf，20 MB 以內；中文字體 ttf 較大，woff2 載入最快），存在這台電腦。選好後這裡會立刻顯示結果與預覽。</p>
+      <input type="file" id="fontFile" accept=".woff2,.woff,.ttf,.otf" hidden>
+      <button type="button" id="fontChoose">選擇字體檔</button>
+      <button type="button" id="fontRemove" class="ghost">移除自訂字體檔</button>
+    </section>
+    <section>
+      <h3>用本機已安裝字體</h3>
+      <p>沒有字體檔時，也可以直接指名電腦已安裝的字體，例如「PingFang TC」「Microsoft JhengHei」。有上傳字體檔時以字體檔為準。</p>
+      <label for="fontLocalName">字體名稱</label>
+      <input type="text" id="fontLocalName" data-setting="fontLocalName" placeholder="PingFang TC">
+    </section>
+  </div>
+  <div class="grid">
+    <label class="ctl wide"><span><span>文字大小</span><output data-out="size"></output></span><input type="range" data-setting="size" data-unit=" px" min="14" max="22" step="1"></label>
+    <label class="ctl wide"><span><span>行距</span><output data-out="leading"></output></span><input type="range" data-setting="leading" data-unit="" min="1.4" max="2.2" step="0.05"></label>
+  </div>
+  <p class="note">文字大小與行距和工具列小面板共用，改了即時生效。</p>
+
+  <h2 id="bubble">對話氣泡</h2>
+  <label class="switch-row"><span>自訂氣泡顏色與樣式</span><input type="checkbox" role="switch" data-setting="bubbleCustom"></label>
+  <div class="grid">
+    <label class="ctl"><span>我的氣泡背景</span><input type="color" data-setting="userBg"></label><label class="ctl"><span>我的氣泡文字</span><input type="color" data-setting="userText"></label><label class="ctl"><span>我的氣泡邊框</span><input type="color" data-setting="userBorder"></label>
+    <label class="ctl"><span>Muse 氣泡背景</span><input type="color" data-setting="agentBg"></label><label class="ctl"><span>Muse 氣泡文字</span><input type="color" data-setting="agentText"></label><label class="ctl"><span>Muse 氣泡邊框</span><input type="color" data-setting="agentBorder"></label>
+    <label class="ctl wide"><span><span>圓角</span><output data-out="bubbleRadius"></output></span><input type="range" data-setting="bubbleRadius" data-unit=" px" min="0" max="32" step="1"></label>
+    <label class="ctl wide"><span><span>陰影強度</span><output data-out="bubbleShadow"></output></span><input type="range" data-setting="bubbleShadow" data-unit="" min="0" max="3" step="1"></label>
+    <label class="ctl wide"><span><span>背景不透明度</span><output data-out="bubbleOpacity"></output></span><input type="range" data-setting="bubbleOpacity" data-unit="%" min="30" max="100" step="5"></label>
+    <label class="ctl wide"><span><span>最大寬度</span><output data-out="bubbleMaxW"></output></span><input type="range" data-setting="bubbleMaxW" data-unit="%" min="50" max="100" step="5"></label>
+  </div>
+  <p class="note">開啟後深色模式也用同一組顏色。陰影 0 為無陰影。</p>
+
+  <h2 id="panels">欄位樣式</h2>
+  <label class="switch-row"><span>自訂欄位樣式</span><input type="checkbox" role="switch" data-setting="panelCustom"></label>
+  <h3 class="sub">聊天室欄（側欄）</h3>
+  <div class="grid">
+    <label class="ctl"><span>背景色</span><input type="color" data-setting="sidebarBg"></label>
+    <label class="ctl wide"><span><span>不透明度</span><output data-out="sidebarOpacity"></output></span><input type="range" data-setting="sidebarOpacity" data-unit="%" min="0" max="100" step="5"></label>
+    <label class="ctl wide"><span><span>背景模糊</span><output data-out="sidebarBlur"></output></span><input type="range" data-setting="sidebarBlur" data-unit=" px" min="0" max="24" step="2"></label>
+    <label class="ctl wide"><span><span>寬度（0 為預設）</span><output data-out="sidebarWidth"></output></span><input type="range" data-setting="sidebarWidth" data-unit=" px" min="0" max="420" step="4"></label>
+    <label class="ctl wide"><span><span>字體大小</span><output data-out="sidebarFont"></output></span><input type="range" data-setting="sidebarFont" data-unit=" px" min="12" max="18" step="1"></label>
+  </div>
+  <h3 class="sub">對話欄（輸入區）</h3>
+  <div class="grid">
+    <label class="ctl"><span>背景色</span><input type="color" data-setting="composerBg"></label>
+    <label class="ctl wide"><span><span>不透明度</span><output data-out="composerOpacity"></output></span><input type="range" data-setting="composerOpacity" data-unit="%" min="0" max="100" step="5"></label>
+    <label class="ctl wide"><span><span>背景模糊</span><output data-out="composerBlur"></output></span><input type="range" data-setting="composerBlur" data-unit=" px" min="0" max="24" step="2"></label>
+    <label class="ctl wide"><span><span>圓角</span><output data-out="composerRadius"></output></span><input type="range" data-setting="composerRadius" data-unit=" px" min="0" max="40" step="2"></label>
+  </div>
+  <h3 class="sub">狀態欄</h3>
+  <div class="grid">
+    <label class="ctl"><span>背景色</span><input type="color" data-setting="statusBg"></label>
+    <label class="ctl wide"><span><span>不透明度</span><output data-out="statusOpacity"></output></span><input type="range" data-setting="statusOpacity" data-unit="%" min="0" max="100" step="5"></label>
+    <label class="ctl wide"><span><span>背景模糊</span><output data-out="statusBlur"></output></span><input type="range" data-setting="statusBlur" data-unit=" px" min="0" max="24" step="2"></label>
+    <label class="ctl wide"><span><span>字體大小</span><output data-out="statusFont"></output></span><input type="range" data-setting="statusFont" data-unit=" px" min="12" max="18" step="1"></label>
+  </div>
+  <p class="note">欄位寬度與排版屬實驗性質：Muse 改版後若跑版，把寬度調回 0 或關閉本區塊即可。</p>
+
+  <h2 id="avatar">Muse 頭像框</h2>
+  <label class="switch-row"><span>自訂頭像框</span><input type="checkbox" role="switch" data-setting="avatarCustom"></label>
+  <div class="grid">
+    <label class="ctl"><span>邊框顏色</span><input type="color" data-setting="avatarBorder"></label><label class="ctl"><span>光暈顏色</span><input type="color" data-setting="avatarGlow"></label>
+    <label class="ctl wide"><span><span>邊框粗細</span><output data-out="avatarBorderW"></output></span><input type="range" data-setting="avatarBorderW" data-unit=" px" min="0" max="8" step="1"></label>
+    <label class="ctl wide"><span><span>光暈大小</span><output data-out="avatarGlowSize"></output></span><input type="range" data-setting="avatarGlowSize" data-unit=" px" min="0" max="32" step="2"></label>
+    <label class="ctl wide"><span><span>形狀圓角（50 為圓形）</span><output data-out="avatarRadius"></output></span><input type="range" data-setting="avatarRadius" data-unit="%" min="0" max="50" step="5"></label>
+    <label class="ctl wide"><span><span>滑鼠懸停放大</span><output data-out="avatarHover"></output></span><input type="range" data-setting="avatarHover" data-unit="%" min="100" max="150" step="5"></label>
+    <label class="ctl wide"><span><span>位置左右偏移</span><output data-out="avatarX"></output></span><input type="range" data-setting="avatarX" data-unit=" px" min="-40" max="40" step="2"></label>
+    <label class="ctl wide"><span><span>位置上下偏移</span><output data-out="avatarY"></output></span><input type="range" data-setting="avatarY" data-unit=" px" min="-40" max="40" step="2"></label>
+  </div>
+  <label class="switch-row"><span>懸浮動畫（輕輕上下漂）</span><input type="checkbox" role="switch" data-setting="avatarFloat"></label>
+
+  <h2 id="css">自訂 CSS</h2>
+  <label class="switch-row"><span>套用自訂 CSS</span><input type="checkbox" role="switch" data-setting="customCssOn"></label>
+  <p class="note">貼上或上傳 .css，套用在 muse.ai。規則會放進主題的 @layer，排在主題之後；需要蓋過主題時加 <code>!important</code>。不支援 @import。</p>
+  <textarea id="customCss" rows="12" spellcheck="false" placeholder="/* 例如 */&#10;.hatch-chat-groupable-bubble { letter-spacing: .02em !important; }"></textarea>
+  <div class="btnrow">
+    <button type="button" id="cssSave">儲存並套用</button>
+    <input type="file" id="cssFile" accept=".css,text/css" hidden>
+    <button type="button" id="cssChoose" class="ghost">上傳 .css 檔</button>
+    <button type="button" id="cssExport" class="ghost">匯出目前樣式 (.css)</button>
+    <button type="button" id="settingsExport" class="ghost">匯出設定 (.json)</button>
+    <input type="file" id="settingsFile" accept=".json,application/json" hidden>
+    <button type="button" id="settingsChoose" class="ghost">匯入設定 (.json)</button>
+    <button type="button" id="resetAll" class="ghost danger">全部恢復預設</button>
+  </div>
+  <p id="customStatus" role="status" aria-live="polite"></p>
+</main>
+<script src="settings.js"></script>
+<script src="library.js"></script>
+<script src="background.js"></script>
+<script src="customize.js"></script>
+</body>
+</html>
