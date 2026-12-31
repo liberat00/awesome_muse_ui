@@ -216,7 +216,19 @@
     if (on && rail) rail.classList.add('mv-dock-rail');
     if (on && list) list.classList.add('mv-chat-list');
   };
-  setInterval(() => { tickBubble(); tagColumns(); }, 700);
+
+  // ── 春風格紋：波浪車頂招牌（冰品圖＋招牌，純裝飾、不攔截點擊） ──
+  const sign = document.createElement('div');
+  sign.id = 'mv-canopy-sign';
+  sign.setAttribute('aria-hidden', 'true');
+  sign.innerHTML = '<span class="mv-sign-ribbon">BROWN BUNNY</span>'
+    + '<span class="mv-sign-title">棕兔兔的甜點店</span>';
+  const tickSign = () => {
+    const on = settings.enabled && settings.decorCustom;
+    if (on && !sign.isConnected) document.body.appendChild(sign);
+    if (!on && sign.isConnected) sign.remove();
+  };
+  setInterval(() => { tickBubble(); tagColumns(); tickSign(); }, 700);
   addEventListener('resize', tickBubble);
 
   chrome.runtime.onMessage.addListener((message, sender, reply) => {

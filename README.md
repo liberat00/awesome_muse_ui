@@ -47,7 +47,7 @@
 ## 從 GitHub 原始碼安裝的注意
 這個 repo 只含文字原始碼，不含內建字體檔（`fonts/`，Noto Serif TC 與 Fira Code 的 woff2 子集）與 `icons/` 的 png。clone 後請自行補上：字體可從 Fontsource 下載 `@fontsource-variable/noto-serif-tc` 與 `@fontsource-variable/fira-code`，把 woff2 放進 `fonts/`（檔名對照 `fonts.css`）；icons 放任意 16／48／128 png。沒有字體檔時插件仍可載入，只是襯線主題會退回系統字體，也可以在設定頁上傳自己的字體。
 
-## 春風格紋裝飾與狀態氣泡（2.1 新增）
+## 春風格紋裝飾與狀態氣泡（2.1 新增，2.2 更新）
 設定頁「春風格紋裝飾與狀態氣泡」兩個開關，預設關閉，匯入 `presets/04-春風格紋.json` 會一起開啟：
-- 裝飾：奶油方格紙背景、頂部薄荷波浪邊、左右欄位無色清透玻璃（透明、邊緣高光，背景透出）、聊天列與工具欄圖示滑過 vanilla（#F8E8CB）霓虹發光、選中 pink（#F4BAA5）霓虹發光。配色來自「春風のクロス / Spring Breeze Cross」色卡。
+- 裝飾：奶油方格紙背景、頂部淺藍白相間波浪車頂（50% 透明）與拱形招牌「棕兔兔的甜點店」、左右欄位九成透亮玻璃（背景透出、白色亮邊）、聊天列與工具欄圖示滑過 vanilla（#F8E8CB）霓虹圓框、選中 pink（#F4BAA5）霓虹圓框。配色來自「春風のクロス / Spring Breeze Cross」色卡。
 - 狀態氣泡：Muse 工作時，輸入框右上角浮出「🐰 Muse 工作中」氣泡，完成後消失。只偵測停止按鈕與狀態卡是否存在，不讀取對話內容。

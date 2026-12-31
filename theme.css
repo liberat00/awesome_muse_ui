@@ -624,4 +624,134 @@
       inset 0 0 14px #F8E8CB99,
       0 0 14px #F8E8CBE6 !important;
   }
+
+  /* ── v2.2：側欄九成透亮玻璃、霓虹只亮圓框、波浪車頂 ── */
+  /* 側欄玻璃更透更亮：白填充約 8%，背景九成透出，靠亮邊定義 */
+  html[data-mv-decor] :is(.mv-dock-rail, .mv-chat-list, [data-hatch-status-panel-card], [data-testid*="status-panel" i]) {
+    background:
+      linear-gradient(115deg, #FFFFFF33 0%, transparent 30%),
+      linear-gradient(165deg, #FFFFFF1A, #FFFFFF0A) !important;
+    backdrop-filter: blur(3px) saturate(1.15) brightness(1.09) !important;
+    -webkit-backdrop-filter: blur(3px) saturate(1.15) brightness(1.09) !important;
+    border-inline-end: 1px solid #FFFFFFCC !important;
+    box-shadow:
+      inset 0 1px 0 #FFFFFFE6,
+      inset 1px 0 0 #FFFFFF99,
+      inset -1px 0 0 #FFFFFF80,
+      4px 6px 18px #6B728014 !important;
+  }
+  /* 霓虹只渲染圓框：底透明、外光暈收緊不染色整欄 */
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"]:hover {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1.5px #E8C87E, inset 0 0 10px #F8E8CB66, 0 0 6px #F8E8CB !important;
+  }
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"][aria-current="page"] {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1.5px #F0A58C, inset 0 0 12px #F4BAA573, 0 0 7px #F4BAA5 !important;
+  }
+  html[data-mv-decor] .mv-dock-rail :is(button, a, [role="button"]):hover {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1.5px #E8C87E, inset 0 0 10px #F8E8CB66, 0 0 6px #F8E8CB !important;
+  }
+  html[data-mv-decor] .mv-dock-rail .dock-system-icon[data-active="true"] {
+    background: transparent !important;
+    box-shadow: inset 0 0 0 1.5px #F0A58C, inset 0 0 12px #F4BAA573, 0 0 7px #F4BAA5 !important;
+  }
+  /* 波浪車頂：粉白直條紋棚面＋放大扇貝波浪邊，垂在視窗上方 */
+  html[data-mv-decor]::after {
+    content: "" !important;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important;
+    height: 64px !important;
+    z-index: 55 !important;
+    pointer-events: none !important;
+    opacity: 1 !important;
+    background:
+      radial-gradient(circle at 36px 46px, #F7A99B 34px, transparent 35px),
+      radial-gradient(circle at 108px 46px, #FFF6EC 34px, transparent 35px),
+      repeating-linear-gradient(90deg, #F7A99B 0 72px, #FFF6EC 72px 144px) !important;
+    background-size: 144px 64px, 144px 64px, 100% 46px !important;
+    background-repeat: repeat-x, repeat-x, no-repeat !important;
+    filter: drop-shadow(0 3px 4px #7A5A4E26) !important;
+  }
+  /* 車頂招牌：吊掛小牌＋冰品圖 */
+  #mv-canopy-sign {
+    position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+    z-index: 56; pointer-events: none;
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 18px 7px 12px;
+    background: linear-gradient(180deg, #FFFDF8, #FFF6EC);
+    border: 2px solid #7A5A4E; border-radius: 16px;
+    box-shadow: 0 6px 16px #7A5A4E2E, inset 0 1px 0 #FFFFFF;
+    font-size: 15px; font-weight: 700; letter-spacing: .14em; color: #7A5A4E;
+    animation: mv-sign-sway 5s ease-in-out infinite; transform-origin: 50% -14px;
+  }
+  #mv-canopy-sign .mv-sign-string {
+    position: absolute; top: -16px; width: 2px; height: 16px;
+    background: repeating-linear-gradient(180deg, #7A5A4E 0 3px, transparent 3px 6px);
+  }
+  #mv-canopy-sign .mv-sign-string-l { left: 26px; }
+  #mv-canopy-sign .mv-sign-string-r { right: 26px; }
+  @keyframes mv-sign-sway {
+    0%, 100% { transform: translateX(-50%) rotate(-1.1deg); }
+    50% { transform: translateX(-50%) rotate(1.1deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { #mv-canopy-sign { animation: none; } }
+
+  /* v2.2.1 車頂改淺藍白相間、50% 透明、高度減半；招牌放大兩倍置中掛在車頂上方 */
+  html[data-mv-decor]::after {
+    height: 32px !important;
+    opacity: .5 !important;
+    background:
+      radial-gradient(circle at 18px 23px, #A3DBCF 17px, transparent 18px),
+      radial-gradient(circle at 54px 23px, #FFFFFF 17px, transparent 18px),
+      repeating-linear-gradient(90deg, #A3DBCF 0 36px, #FFFFFF 36px 72px) !important;
+    background-size: 72px 32px, 72px 32px, 100% 23px !important;
+    background-repeat: repeat-x, repeat-x, no-repeat !important;
+    filter: drop-shadow(0 2px 3px #14524E1F) !important;
+  }
+  #mv-canopy-sign {
+    top: 4px !important;
+    padding: 8px 30px 10px 18px !important;
+    border-radius: 24px !important;
+    font-size: 30px !important;
+    gap: 14px !important;
+  }
+  #mv-canopy-sign .mv-sign-string { display: none !important; }
+
+  /* v2.2.2 招牌縮小至 0.75、拱形招牌＋緞帶（春風格紋色卡）；車頂波浪更圓更深 */
+  html[data-mv-decor]::after {
+    height: 38px !important;
+    background:
+      radial-gradient(circle at 18px 20px, #A3DBCF 19px, transparent 20px),
+      radial-gradient(circle at 54px 20px, #FFFFFF 19px, transparent 20px),
+      repeating-linear-gradient(90deg, #A3DBCF 0 36px, #FFFFFF 36px 72px) !important;
+    background-size: 72px 38px, 72px 38px, 100% 20px !important;
+    background-repeat: repeat-x, repeat-x, no-repeat !important;
+  }
+  #mv-canopy-sign {
+    top: 2px !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 16px 34px 10px !important;
+    background: linear-gradient(180deg, #FFF9EE, #F8E8CB) !important;
+    border: 3px solid #F4BAA5 !important;
+    border-radius: 90px 90px 18px 18px / 56px 56px 18px 18px !important;
+    box-shadow: 0 6px 16px #F0917E33, inset 0 0 0 2px #FFFFFFB8, inset 0 2px 0 #FFFFFF !important;
+    font-size: 22px !important;
+  }
+  #mv-canopy-sign .mv-sign-ribbon {
+    position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    padding: 2px 20px;
+    background: linear-gradient(180deg, #F6A48F, #F0917E);
+    color: #FFF9EE; font-size: 11px; font-weight: 800; letter-spacing: .22em;
+    border-radius: 4px;
+    box-shadow: 0 3px 8px #F0917E59;
+    clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+    white-space: nowrap;
+  }
+  #mv-canopy-sign .mv-sign-title {
+    color: #1597A5; font-weight: 800; letter-spacing: .1em; white-space: nowrap;
+    text-shadow: 0 1px 0 #FFFFFF, 0 2px 6px #A3DBCF99;
+  }
 }
