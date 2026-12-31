@@ -290,4 +290,338 @@
       transition: none !important;
     }
   }
+
+  /* ── 春風格紋裝飾（設定頁開啟時）──
+     方格紙底＋粉彩波浪邊色塊，取自日系官網設計稿與「春風のクロス」色卡：
+     #36C9D1 / #A3DBCF / #F0917E / #F4BAA5 / #F8E8CB */
+  html[data-mv-decor] { --mv-surface: #FFFBF8; background: var(--mv-surface) !important; }
+  html[data-mv-decor].dark { --mv-surface: #201A17; }
+  html[data-mv-decor]::before {
+    content: "" !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    background-color: var(--mv-surface) !important;
+    background-image:
+      radial-gradient(circle at 10% -50px, #A3DBCF73 0 130px, transparent 131px),
+      radial-gradient(circle at 90% -70px, #36C9D14D 0 150px, transparent 151px),
+      radial-gradient(circle at 103% 76%, #F4BAA566 0 170px, transparent 171px),
+      radial-gradient(circle at -50px 90%, #F8E8CB99 0 160px, transparent 161px),
+      linear-gradient(#F3DDE2 1px, transparent 1px),
+      linear-gradient(90deg, #F3DDE2 1px, transparent 1px) !important;
+    background-size: auto, auto, auto, auto, 24px 24px, 24px 24px !important;
+  }
+  html[data-mv-decor].dark::before {
+    background-image:
+      radial-gradient(circle at 10% -50px, #36C9D133 0 130px, transparent 131px),
+      radial-gradient(circle at 90% -70px, #A3DBCF2E 0 150px, transparent 151px),
+      radial-gradient(circle at 103% 76%, #F0917E2E 0 170px, transparent 171px),
+      radial-gradient(circle at -50px 90%, #F8E8CB24 0 160px, transparent 161px),
+      linear-gradient(#FFFFFF14 1px, transparent 1px),
+      linear-gradient(90deg, #FFFFFF14 1px, transparent 1px) !important;
+  }
+  /* 頂部波浪邊（scallop）：一排薄荷半圓垂在畫面最上方 */
+  html[data-mv-decor]::after {
+    content: "" !important;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important;
+    height: 15px !important;
+    z-index: 40 !important;
+    pointer-events: none !important;
+    opacity: .6 !important;
+    background-image: radial-gradient(circle at 15px 0, #A3DBCF 14px, transparent 15px) !important;
+    background-size: 30px 15px !important;
+    background-repeat: repeat-x !important;
+  }
+  html[data-mv-decor] body { background: transparent !important; }
+  html[data-mv-decor] :is(
+    [data-slot="sidebar-wrapper"] .md\:bg-bg-primary,
+    [style*="background-color: var(--color-bg-primary)"],
+    [style*="background-color:var(--color-bg-primary)"],
+    [data-hatch-full-page-shell],
+    [data-hatch-route-key],
+    .pointer-events-none.absolute.bottom-0[style*="--hatch-panel-bg"]
+  ) { background-color: transparent !important; }
+  html[data-mv-decor] [data-testid="hatch-chat-nav-fade"] { background: none !important; }
+  html[data-mv-decor] [data-hatch-composer-chrome="true"] {
+    border-color: #F4BAA5 !important;
+    box-shadow: 0 10px 28px #F0917E2E, 0 0 0 1px #F4BAA566 !important;
+  }
+
+  /* ── 「Muse 工作中」懸浮狀態氣泡 ──
+     content.js 偵測到工作狀態時加 .mv-show，定位在輸入框右上角。 */
+  #mv-status-bubble {
+    position: fixed !important;
+    z-index: 9999 !important;
+    pointer-events: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 9px 16px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(120deg, #A3DBCF, #36C9D1) !important;
+    color: #FFFFFF !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: .04em !important;
+    box-shadow: 0 10px 26px #36C9D14D, inset 0 1px 0 #FFFFFF66 !important;
+    opacity: 0 !important;
+    transform: translateY(10px) scale(.92) !important;
+    transition: opacity .35s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1) !important;
+  }
+  #mv-status-bubble::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 26px !important;
+    bottom: -6px !important;
+    width: 14px !important;
+    height: 14px !important;
+    background: #36C9D1 !important;
+    border-radius: 3px !important;
+    transform: rotate(45deg) !important;
+  }
+  #mv-status-bubble.mv-show {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+    animation: mv-bubble-float 2.6s ease-in-out .4s infinite !important;
+  }
+  @keyframes mv-bubble-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -6px; }
+  }
+  #mv-status-bubble .mv-dots i {
+    font-style: normal !important;
+    animation: mv-dot-blink 1.2s ease-in-out infinite !important;
+  }
+  #mv-status-bubble .mv-dots i:nth-child(2) { animation-delay: .2s !important; }
+  #mv-status-bubble .mv-dots i:nth-child(3) { animation-delay: .4s !important; }
+  @keyframes mv-dot-blink {
+    0%, 100% { opacity: .25; }
+    50% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mv-status-bubble, #mv-status-bubble.mv-show, #mv-status-bubble .mv-dots i {
+      animation: none !important;
+      transition: opacity .2s ease !important;
+    }
+  }
+
+  /* 左側工具欄：水藍→薄荷直向漸層（content.js 標記 .mv-dock-rail） */
+  html[data-mv-decor] .mv-dock-rail {
+    background: linear-gradient(180deg, #36C9D1 0%, #7FD8CE 45%, #A3DBCF 100%) !important;
+    border-inline-end: 1px solid #FFFFFF80 !important;
+    box-shadow: inset -1px 0 0 #1597A533, 4px 0 18px #36C9D126 !important;
+  }
+  html[data-mv-decor] .mv-dock-rail :is(svg, .dock-system-icon) { color: #14524E !important; }
+  html[data-mv-decor] .mv-dock-rail .dock-system-icon[data-active="true"] {
+    background-color: #F0917E !important;
+    color: #FFFFFF !important;
+    border-radius: 14px !important;
+    box-shadow: 0 6px 16px #F0917E59 !important;
+  }
+  html[data-mv-decor] .mv-dock-rail .dock-system-icon[data-active="true"] svg { color: #FFFFFF !important; }
+  html[data-mv-decor] .mv-dock-rail :is(button, a, [role="button"]):hover {
+    background-color: #FFFFFF59 !important;
+    border-radius: 14px !important;
+  }
+
+  /* 聊天室欄：玻璃＋斜向漸層（content.js 標記 .mv-chat-list） */
+  html[data-mv-decor] .mv-chat-list {
+    background: linear-gradient(160deg, #F8E8CBD9 0%, #F4BAA5B8 42%, #A3DBCFB8 78%, #36C9D18C 100%) !important;
+    backdrop-filter: blur(14px) saturate(1.5) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.5) !important;
+    border-inline-end: 1px solid #FFFFFF99 !important;
+    box-shadow: inset 1px 0 0 #FFFFFFB3, 8px 0 28px #F0917E1F !important;
+  }
+  html[data-mv-decor].dark .mv-chat-list {
+    background: linear-gradient(160deg, #F8E8CB33 0%, #F0917E2E 45%, #36C9D12E 100%) !important;
+  }
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"][aria-current="page"] {
+    background-color: #FFFFFFA6 !important;
+    box-shadow: 0 4px 14px #F0917E33 !important;
+  }
+
+  /* 聊天室欄改磨砂玻璃：提高不透明度、加強模糊（覆蓋前一版較透的漸層） */
+  html[data-mv-decor] .mv-chat-list {
+    background: linear-gradient(160deg, #F8E8CBF2 0%, #F6D9C4E8 38%, #F4BAA5D9 58%, #CDE9DCE0 82%, #A3DBCFE6 100%) !important;
+    backdrop-filter: blur(20px) saturate(1.35) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.35) !important;
+    box-shadow: inset 1px 0 0 #FFFFFFCC, inset 0 1px 0 #FFFFFF99, 8px 0 28px #F0917E1F !important;
+  }
+
+  /* 狀態欄：淺透虹彩玻璃（奶白霧面＋粉彩虹彩邊緣反光＋內發光） */
+  html[data-mv-decor] :is([data-hatch-status-panel-card], [data-testid*="status-panel" i]) {
+    background:
+      radial-gradient(120% 90% at 0% 0%, #BFEAF2B8 0%, transparent 55%),
+      radial-gradient(120% 90% at 100% 0%, #CFC2F2A6 0%, transparent 55%),
+      radial-gradient(130% 100% at 100% 100%, #F6D7B8B8 0%, transparent 60%),
+      radial-gradient(110% 90% at 0% 100%, #F3C6D8A6 0%, transparent 55%),
+      linear-gradient(150deg, #FFFFFFE0, #F8F4ECB8) !important;
+    backdrop-filter: blur(16px) saturate(1.6) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.6) !important;
+    border: 1px solid #FFFFFFD9 !important;
+    border-radius: 24px !important;
+    box-shadow:
+      inset 0 1px 0 #FFFFFFF2,
+      inset 0 -1px 0 #F3C6D866,
+      inset 1px 0 0 #BFEAF280,
+      inset -1px 0 0 #EED9A880,
+      0 14px 36px #D8CDBB59,
+      0 4px 14px #A9C7F52E !important;
+  }
+
+  /* Icon 套春風格紋配色：水藍描邊、珊瑚強調、薄荷/花瓣填色感 */
+  html[data-mv-decor] .mv-dock-rail :is(svg, .dock-system-icon) { color: #0E7C86 !important; }
+  html[data-mv-decor] .mv-dock-rail :is(button, a, [role="button"]):hover {
+    background-color: #F4BAA573 !important;
+  }
+  html[data-mv-decor] .mv-dock-rail :is(button, a, [role="button"]):hover svg { color: #C85A44 !important; }
+  html[data-mv-decor] .mv-chat-list :is(svg) { color: #1597A5 !important; }
+  html[data-mv-decor] [data-hatch-composer-chrome="true"] :is(svg) { color: #1597A5 !important; }
+
+  /* 左側兩欄校正成右側狀態欄的虹彩玻璃效果（覆蓋前版飽和漸層） */
+  html[data-mv-decor] :is(.mv-dock-rail, .mv-chat-list) {
+    background:
+      radial-gradient(120% 60% at 0% 0%, #BFEAF2B8 0%, transparent 55%),
+      radial-gradient(120% 60% at 100% 0%, #CFC2F2A6 0%, transparent 55%),
+      radial-gradient(130% 70% at 100% 100%, #F6D7B8B8 0%, transparent 60%),
+      radial-gradient(110% 60% at 0% 100%, #F3C6D8A6 0%, transparent 55%),
+      linear-gradient(170deg, #FFFFFFE0, #F8F4ECB8) !important;
+    backdrop-filter: blur(16px) saturate(1.6) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.6) !important;
+    border-inline-end: 1px solid #FFFFFFD9 !important;
+    box-shadow:
+      inset 0 1px 0 #FFFFFFF2,
+      inset -1px 0 0 #EED9A880,
+      inset 1px 0 0 #BFEAF280,
+      8px 0 28px #D8CDBB40 !important;
+  }
+  /* 工具欄保留一點水藍識別：左緣細光邊 */
+  html[data-mv-decor] .mv-dock-rail {
+    box-shadow:
+      inset 2px 0 0 #36C9D166,
+      inset -1px 0 0 #EED9A880,
+      8px 0 28px #D8CDBB40 !important;
+  }
+
+  /* 左右兩欄：玻璃泡泡（blob 果凍玻璃，覆蓋虹彩版）
+     高透明粉彩、左上菱形高光、下緣內反光弧、厚玻璃 rim、柔和灰紫投影 */
+  html[data-mv-decor] :is(.mv-dock-rail, .mv-chat-list, [data-hatch-status-panel-card], [data-testid*="status-panel" i]) {
+    background:
+      radial-gradient(46% 12% at 20% 3%, #FFFFFFE6 0%, transparent 70%),
+      radial-gradient(60% 16% at 82% 98%, #FFFFFF8C 0%, transparent 70%),
+      radial-gradient(90% 55% at 50% 42%, #FFFFFF59 0%, transparent 75%),
+      linear-gradient(165deg, #EAF2FACC 0%, #F1EAF7B8 48%, #FDF3F6CC 100%) !important;
+    backdrop-filter: blur(10px) saturate(1.35) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(1.35) !important;
+    border-inline-end: 1px solid #FFFFFFB8 !important;
+    box-shadow:
+      inset 0 2px 3px #FFFFFFF2,
+      inset 0 -14px 24px #E9E4F580,
+      inset 10px 0 22px #FFFFFF66,
+      inset -10px 0 22px #DCEEFF59,
+      6px 10px 30px #B9A8D42E !important;
+  }
+  html[data-mv-decor] :is([data-hatch-status-panel-card], [data-testid*="status-panel" i]) {
+    border: 1px solid #FFFFFFB8 !important;
+    border-radius: 34px 38px 36px 40px / 38px 34px 40px 36px !important;
+  }
+  /* 欄內項目也成小泡泡：聊天列 blob 膠囊 */
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"] {
+    border-radius: 24px 28px 26px 30px / 28px 24px 30px 26px !important;
+    transition: background-color .2s ease, box-shadow .2s ease !important;
+  }
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"]:hover {
+    background:
+      radial-gradient(50% 90% at 18% 8%, #FFFFFFE6 0%, transparent 70%),
+      linear-gradient(150deg, #FFFFFF73, #FBDCEB59) !important;
+    box-shadow: inset 0 1px 2px #FFFFFFF2, inset 0 -8px 14px #E9E4F566, 0 6px 16px #B9A8D42E !important;
+  }
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"][aria-current="page"] {
+    background:
+      radial-gradient(50% 90% at 18% 8%, #FFFFFFF2 0%, transparent 70%),
+      linear-gradient(150deg, #DCEEFFB8, #FFDDE8A6) !important;
+    box-shadow: inset 0 1px 2px #FFFFFF, inset 0 -10px 16px #CFC2F273, 0 8px 20px #B9A8D43D !important;
+  }
+  /* 工具欄圖示成小玻璃泡泡 */
+  html[data-mv-decor] .mv-dock-rail :is(button, a, [role="button"]) {
+    border-radius: 18px 21px 19px 22px / 21px 18px 22px 19px !important;
+  }
+  html[data-mv-decor] .mv-dock-rail :is(button, a, [role="button"]):hover {
+    background:
+      radial-gradient(55% 80% at 22% 10%, #FFFFFFF2 0%, transparent 70%),
+      linear-gradient(150deg, #FFFFFF8C, #CFF3DF73) !important;
+    box-shadow: inset 0 1px 2px #FFFFFF, inset 0 -7px 12px #A3DBCF66, 0 6px 14px #B9A8D42E !important;
+  }
+  html[data-mv-decor] .mv-dock-rail .dock-system-icon[data-active="true"] {
+    background:
+      radial-gradient(55% 80% at 22% 10%, #FFFFFFCC 0%, transparent 70%),
+      linear-gradient(150deg, #FFB59B, #F0917E) !important;
+    border-radius: 18px 21px 19px 22px / 21px 18px 22px 19px !important;
+    box-shadow: inset 0 1px 2px #FFFFFFE6, inset 0 -8px 14px #C85A4459, 0 8px 18px #F0917E59 !important;
+  }
+
+  /* 左右兩欄：無色清透玻璃（覆蓋粉彩泡泡版）
+     幾乎全透明、低模糊、只靠邊緣高光與折射感成立，像一塊玻璃壓在背景上 */
+  html[data-mv-decor] :is(.mv-dock-rail, .mv-chat-list, [data-hatch-status-panel-card], [data-testid*="status-panel" i]) {
+    background:
+      linear-gradient(115deg, #FFFFFF59 0%, transparent 32%),
+      radial-gradient(46% 10% at 20% 2%, #FFFFFFD9 0%, transparent 70%),
+      radial-gradient(60% 14% at 84% 99%, #FFFFFF73 0%, transparent 70%),
+      linear-gradient(165deg, #FFFFFF24, #FFFFFF0F) !important;
+    backdrop-filter: blur(6px) saturate(1.12) brightness(1.05) !important;
+    -webkit-backdrop-filter: blur(6px) saturate(1.12) brightness(1.05) !important;
+    border-inline-end: 1px solid #FFFFFFE6 !important;
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      inset 1px 0 0 #FFFFFFB8,
+      inset -1px 0 0 #FFFFFF8C,
+      inset 0 -18px 28px #FFFFFF40,
+      inset 12px 0 26px #FFFFFF33,
+      inset -12px 0 26px #9AA3AD1A,
+      10px 14px 34px #6B72801F !important;
+  }
+  html[data-mv-decor] :is([data-hatch-status-panel-card], [data-testid*="status-panel" i]) {
+    border: 1px solid #FFFFFFE6 !important;
+  }
+
+  /* 聊天列滑過／選中：淺色霓虹發光（vanilla #F8E8CB 滑過、pink #F4BAA5 選中），移除原粉紅漸層 */
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"]:hover {
+    background: #F8E8CB40 !important;
+    box-shadow:
+      inset 0 0 0 1px #F8E8CB,
+      inset 0 0 16px #F8E8CB99,
+      0 0 16px #F8E8CBE6,
+      0 0 34px #F8E8CB80 !important;
+  }
+  html[data-mv-decor] .mv-chat-list [data-testid="hatch-thread-row"][aria-current="page"] {
+    background: #F4BAA53D !important;
+    box-shadow:
+      inset 0 0 0 1px #F4BAA5,
+      inset 0 0 18px #F4BAA5A6,
+      0 0 18px #F4BAA5F2,
+      0 0 40px #F4BAA58C !important;
+  }
+  /* 工具欄選中圖示同步改 pink 霓虹玻璃，移除珊瑚紅 */
+  html[data-mv-decor] .mv-dock-rail .dock-system-icon[data-active="true"] {
+    background:
+      radial-gradient(55% 80% at 22% 10%, #FFFFFFD9 0%, transparent 70%),
+      #F4BAA54D !important;
+    color: #8A4B3A !important;
+    box-shadow:
+      inset 0 0 0 1px #F4BAA5,
+      inset 0 1px 2px #FFFFFF,
+      inset 0 0 14px #F4BAA5A6,
+      0 0 16px #F4BAA5E6,
+      0 0 34px #F4BAA580 !important;
+  }
+  html[data-mv-decor] .mv-dock-rail .dock-system-icon[data-active="true"] svg { color: #8A4B3A !important; }
+  html[data-mv-decor] .mv-dock-rail :is(button, a, [role="button"]):hover {
+    background: #F8E8CB40 !important;
+    box-shadow:
+      inset 0 0 0 1px #F8E8CB,
+      inset 0 0 14px #F8E8CB99,
+      0 0 14px #F8E8CBE6 !important;
+  }
 }

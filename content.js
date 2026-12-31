@@ -24,6 +24,7 @@
     'data-mv-panels': settings.enabled && settings.panelCustom,
     'data-mv-avatar': settings.enabled && settings.avatarCustom,
     'data-mv-avatar-float': settings.enabled && settings.avatarCustom && settings.avatarFloat,
+    'data-mv-decor': settings.enabled && settings.decorCustom,
   });
 
   const vars = () => {
@@ -135,7 +136,7 @@
   // Muse 重新渲染時可能清掉 <html> 的屬性、行內樣式或注入的 <style>，補回即可。
   new MutationObserver(apply).observe(root, {
     attributes: true,
-    attributeFilter: ['data-muse-vibrant', 'data-mv-bg', 'data-mv-bubble', 'data-mv-panels', 'data-mv-avatar', 'data-mv-avatar-float', 'style'],
+    attributeFilter: ['data-muse-vibrant', 'data-mv-bg', 'data-mv-bubble', 'data-mv-panels', 'data-mv-avatar', 'data-mv-avatar-float', 'data-mv-decor', 'style'],
     childList: true,
   });
 
@@ -153,6 +154,70 @@
     if (!document.execCommand('insertText', false, text)) return 'missing';
     return 'ok';
   }
+
+
+  // ── 「Muse 工作中」懸浮狀態氣泡 ──
+  // 只偵測停止按鈕／狀態卡是否存在，不讀取任何對話文字。
+  let bubbleEl = null;
+  const ensureBubble = () => {
+    if (bubbleEl && bubbleEl.isConnected) return bubbleEl;
+    if (!document.body) return null;
+    bubbleEl = document.createElement('div');
+    bubbleEl.id = 'mv-status-bubble';
+    bubbleEl.setAttribute('aria-hidden', 'true');
+    bubbleEl.innerHTML = '<span class="mv-bubble-bunny">🐰</span> Muse 工作中<span class="mv-dots"><i>.</i><i>.</i><i>.</i></span>';
+    document.body.append(bubbleEl);
+    return bubbleEl;
+  };
+  const isWorking = () => {
+    if (document.querySelector('button[aria-label*="stop" i], button[aria-label*="停止"], [data-testid*="stop-generating" i]')) return true;
+    const card = document.querySelector('[data-hatch-status-panel-card]');
+    return !!(card && card.getClientRects().length);
+  };
+  const tickBubble = () => {
+    const on = settings.enabled && settings.statusBubble;
+    const el = on ? ensureBubble() : bubbleEl;
+    if (!el) return;
+    const composer = document.querySelector('[data-hatch-composer-chrome]');
+    const show = on && !!composer && isWorking();
+    if (show) {
+      const r = composer.getBoundingClientRect();
+      el.style.right = `${Math.max(12, innerWidth - r.right + 10)}px`;
+      el.style.bottom = `${Math.max(12, innerHeight - r.top + 12)}px`;
+    }
+    el.classList.toggle('mv-show', show);
+  };
+
+  // ── 春風格紋：標記左側工具欄與聊天室欄 ──
+  // 只看元素幾何與 class，不讀取任何文字內容；找不到就跳過，不影響頁面。
+  const tagColumns = () => {
+    const on = settings.enabled && settings.decorCustom;
+    // 工具欄：含 .dock-system-icon、寬度 40–96px 的最窄祖先
+    let rail = null;
+    const icon = document.querySelector('.dock-system-icon');
+    if (icon) {
+      for (let el = icon.parentElement; el && el !== document.body; el = el.parentElement) {
+        const w = el.getBoundingClientRect().width;
+        if (w >= 40 && w <= 96) rail = el;
+        if (w > 140) break;
+      }
+    }
+    // 聊天室欄：優先 nav[data-pel-impression^="chat_threads"]，否則 sidebar-wrapper 內寬 180–440px 且含聊天列的元素
+    let list = document.querySelector('nav[data-pel-impression^="chat_threads"]');
+    if (!list) {
+      const wrap = document.querySelector('[data-slot="sidebar-wrapper"]');
+      if (wrap) for (const el of wrap.querySelectorAll(':scope > *, :scope > * > *')) {
+        const w = el.getBoundingClientRect().width;
+        if (w >= 180 && w <= 440 && el.querySelector('[data-testid="hatch-thread-row"]')) { list = el; break; }
+      }
+    }
+    for (const el of document.querySelectorAll('.mv-dock-rail')) if (!on || el !== rail) el.classList.remove('mv-dock-rail');
+    for (const el of document.querySelectorAll('.mv-chat-list')) if (!on || el !== list) el.classList.remove('mv-chat-list');
+    if (on && rail) rail.classList.add('mv-dock-rail');
+    if (on && list) list.classList.add('mv-chat-list');
+  };
+  setInterval(() => { tickBubble(); tagColumns(); }, 700);
+  addEventListener('resize', tickBubble);
 
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (sender.id !== chrome.runtime.id || message?.type !== 'fill') return;

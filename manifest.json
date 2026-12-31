@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Muse Vibrant 襯線主題",
-  "version": "2.0.1",
-  "description": "為 muse.ai 換上 Vibrant 配色、繁體中文襯線字體與自訂背景；可換字體、氣泡與欄位樣式、頭像框，並匯入 CSS。",
+  "version": "2.1.5",
+  "description": "為 muse.ai 換上 Vibrant 配色、繁體中文襯線字體與自訂背景；可換字體、氣泡與欄位樣式、頭像框、春風格紋裝飾與工作中狀態氣泡，並匯入 CSS。",
   "minimum_chrome_version": "111",
   "permissions": [
     "storage",

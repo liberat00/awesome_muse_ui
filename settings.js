@@ -24,6 +24,11 @@ const MV_DEFAULTS = {
   avatarBorderW: 2, avatarBorder: '#eaae87', avatarRadius: 50,
   avatarFloat: false, avatarX: 0, avatarY: 0,
 
+  // 春風格紋裝飾：方格紙底＋波浪邊色塊（Pinterest 設計稿＋色卡）
+  decorCustom: false,
+  // 「Muse 工作中」懸浮狀態氣泡：工作時飄在輸入框右上角，結束自動消失
+  statusBubble: false,
+
   // 自訂 CSS（內容存在 chrome.storage.local，這裡只存開關）
   customCssOn: false,
 };
